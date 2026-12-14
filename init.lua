@@ -18,6 +18,7 @@ return require('packer').startup(function(use)
 	use 'EdenEast/nightfox.nvim' -- main theme
 	use 'nvim-tree/nvim-web-devicons' -- pretty icons for other things
 	use 'nvim-mini/mini.files' -- better file browser that still works like vim
+	use 'nvim-mini/mini.indentscope' -- shows indentations better
 	use 'norcalli/nvim-colorizer.lua' -- color previews
 	use 'nvim-lualine/lualine.nvim' -- status bar at bottom
 	use 'mbbill/undotree' -- local git

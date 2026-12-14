@@ -1,4 +1,5 @@
 require("plugins.treesitter")
 require("plugins.telescope")
 require("plugins.minifiles")
+require("plugins.miniindentscope")
 require("plugins.lualine")

@@ -17,6 +17,7 @@ local function get_jdtls_jvm_args()
 end
 
 local root_markers1 = {
+	'.project',
   -- Multi-module projects
   'mvnw', -- Maven
   'gradlew', -- Gradle
