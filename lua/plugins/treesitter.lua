@@ -1,33 +1,32 @@
-return {
-	"nvim-treesitter/nvim-treesitter",
-	run = ":TSUpdate",
-	config = function()
-		treesitter = require("nvim-treesitter")
-		treesitter.setup({
+local ts = require('nvim-treesitter')
 
-			ensure_installed = {
-				"bash",
-				"c",
-				"zsh",
-				"css",
-				"java",
-				"python",
-				"lua",
-				"javascript",
-				"typescript",
-				"html",
-				"json",
-				"toml",
-				"go",
-				"cpp",
-				"markdown",
-				"markdown_inline",
-				"rust",
-				"matlab",
-			},
-			auto_install = true,
-			highlight = {enable = true},
-			indent = {enable = true},
-		})
-		end,
-	}
+-- installs missing parsers in the background, skips ones already installed
+ts.install({
+	"bash",
+	"c",
+	"css",
+	"java",
+	"python",
+	"lua",
+	"javascript",
+	"typescript",
+	"html",
+	"json",
+	"toml",
+	"go",
+	"cpp",
+	"markdown",
+	"markdown_inline",
+	"rust",
+	"matlab",
+})
+
+-- highlighting per file auto command
+vim.api.nvim_create_autocmd('FileType', {
+	callback = function(args)
+		-- pcall: silently skips filetypes with no parser installed
+		if pcall(vim.treesitter.start, args.buf) then
+			vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		end
+	end,
+})
