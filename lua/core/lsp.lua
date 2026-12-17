@@ -1,7 +1,13 @@
-vim.lsp.enable("lua_ls")
-vim.lsp.enable("jdtls")
-vim.lsp.enable("rust_analyzer")
-vim.lsp.enable("clangd")
-vim.lsp.enable("matlab_ls")
-vim.lsp.enable("bashls")
-vim.lsp.enable("basedpyright")
+local lsps = {
+	"lua_ls",
+	"jdtls",
+	"rust_analyzer",
+	"clangd",
+	"matlab_ls",
+	"bashls",
+	"basedpyright",
+}
+
+for _, language in ipairs(lsps) do
+	vim.lsp.enable(language)
+end
