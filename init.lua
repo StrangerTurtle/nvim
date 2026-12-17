@@ -23,6 +23,7 @@ require('packer').startup(function(use)
 	use 'EdenEast/nightfox.nvim'
 	use 'nvim-tree/nvim-web-devicons'
 	use 'nvim-mini/mini.files'
+	use 'nvim-mini/mini.indentscope'
 	use 'norcalli/nvim-colorizer.lua'
 	use 'nvim-lualine/lualine.nvim'
 	use 'mbbill/undotree'
